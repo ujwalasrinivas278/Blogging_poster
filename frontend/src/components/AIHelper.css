@@ -1,0 +1,12 @@
+.ai-fab{position:fixed;bottom:24px;right:24px;background:#2fb67a;color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.15);z-index:999}
+.ai-fab:hover{background:#26a068}
+.ai-panel{position:fixed;bottom:90px;right:24px;width:340px;max-height:520px;background:#ffffff;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,0.18);display:flex;flex-direction:column;overflow:hidden;z-index:1000}
+.ai-header{padding:12px 16px;font-weight:600;border-bottom:1px solid #f0f3f5;background:#f9fffb}
+.ai-body{flex:1;padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.ai-msg{padding:10px 14px;border-radius:12px;line-height:1.4}
+.ai-msg.user{align-self:flex-end;background:#e6fff3}
+.ai-msg.ai{align-self:flex-start;background:#f0f3f7}
+.ai-input{display:flex;gap:8px;padding:12px;border-top:1px solid #f0f3f5;background:#fff}
+.ai-input input{flex:1;border:1px solid #d7e2e8;padding:8px 10px;border-radius:8px;font-size:14px}
+.ai-input button{background:#2fb67a;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer}
+.ai-input button:disabled{opacity:.5;cursor:not-allowed}

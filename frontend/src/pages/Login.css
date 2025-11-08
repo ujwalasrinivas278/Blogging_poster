@@ -1,0 +1,366 @@
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --primary-color: #2dbe60;
+  --background: #ffffff;
+  --card-background: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --transition: 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--background);
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* (optional) Small decorative accents are kept minimal; remove if undesired */
+.auth-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  z-index: 0;
+}
+
+/* Small pink shape bottom left */
+.auth-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 150px;
+  height: 150px;
+  background: linear-gradient(135deg, rgba(255, 192, 203, 0.08), rgba(255, 192, 203, 0.02));
+  clip-path: polygon(0 30%, 100% 0, 100% 100%, 0 100%);
+  z-index: 0;
+}
+
+/* Tiny accent circle */
+.auth-container::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  right: 25%;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(230, 230, 250, 0.1), rgba(230, 230, 250, 0.05));
+  border-radius: 50%;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  /* bring container above overlay */
+  z-index: 3;
+  animation: fadeIn 0.6s ease-out;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 4;
+}
+
+.auth-logo img {
+  height: 32px;
+  width: auto;
+  filter: brightness(0);
+}
+
+.auth-card {
+  background: var(--card-background);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  position: relative;
+  /* ensure card is top-most within the container */
+  z-index: 4;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.auth-subtitle {
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 15px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  background: white;
+  transition: var(--transition);
+  color: var(--text-primary);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(45, 190, 96, 0.1);
+}
+
+.form-input::placeholder {
+  color: #999;
+}
+
+.btn-block {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 8px;
+}
+
+.btn-block:hover:not(:disabled) {
+  background: #28a955;
+  transform: translateY(-1px);
+}
+
+.btn-block:disabled,
+.btn-block.disabled {
+  background: #f1f1f1;
+  color: #999;
+  cursor: not-allowed;
+  transform: none;
+  border: 1px solid #e6e6e6;
+}
+
+.auth-divider {
+  text-align: center;
+  margin: 24px 0;
+  position: relative;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 30px);
+  height: 1px;
+  background: var(--border-color);
+}
+
+.auth-divider::before {
+  left: 0;
+}
+
+.auth-divider::after {
+  right: 0;
+}
+
+.auth-divider span {
+  background: var(--card-background);
+  padding: 0 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.btn-social {
+  width: 100%;
+  padding: 12px;
+  background: white;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-social:hover {
+  background: #f8f8f8;
+  border-color: #d9d9d9;
+}
+
+.btn-social:hover {
+  background: #f8f9fa;
+  transform: translateY(-1px);
+}
+
+.btn-social img {
+  width: 20px;
+  height: 20px;
+}
+
+/* decorative cloud removed to avoid overriding overlay; small accents are handled via auth-container pseudo-elements */
+
+/* Make title big and centered like screenshot */
+h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  text-align: center;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+
+/* Make Continue button visually large */
+.btn-block {
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* Narrow the social text on small screens */
+@media (max-width: 520px) {
+  .social-buttons {
+    flex-direction: column;
+  }
+}
+
+.error-message {
+  background: #fee;
+  color: #e55;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.auth-footer p {
+  margin: 4px 0;
+}
+
+.auth-footer a {
+  color: #1a73e8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #666;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #1a73e8;
+}
+
+.copyright {
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px;
+  }
+
+  .auth-logo img {
+    height: 32px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .auth-subtitle {
+    font-size: 14px;
+  }
+
+  .footer-links {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Animation Classes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
